@@ -1,0 +1,1 @@
+genfscon sysfs /devices/platform/soc/200f000.qcom,spmi/spmi-0/spmi0-01/200f000.qcom,spmi:qcom,pm8937@1:anlg-cdc@f000/msm_digital_codec/wakeup u:object_r:sysfs_wakeup:s0
