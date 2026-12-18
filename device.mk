@@ -1,3 +1,5 @@
+TARGET_KERNEL_VERSION := 4.19
+
 #
 # Copyright (C) 2021 The LineageOS Project
 #
@@ -46,7 +48,8 @@ PRODUCT_COPY_FILES += \
 # Rootdir
 PRODUCT_PACKAGES += \
     vendor.gx_fpd.rc \
-    init.x00i.rc
+    init.x00i.rc \
+    fstab.qcom
 
 # Soong
 # Use the explicit path instead of $(LOCAL_PATH): product makefiles are not
@@ -55,7 +58,6 @@ PRODUCT_SOONG_NAMESPACES += \
     device/asus/X00I
 
 # Vendor properties (X00I PSI LMK & ZRAM tuning)
-TARGET_VENDOR_PROP += $(LOCAL_PATH)/vendor.prop
 
 # Inherit vendor
 $(call inherit-product, vendor/asus/X00I/X00I-vendor.mk)
