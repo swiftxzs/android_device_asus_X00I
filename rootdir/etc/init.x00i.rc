@@ -19,6 +19,18 @@ on boot
     chown system system /dev/block/mmcblk0rpmb
     chmod 0660 /dev/block/mmcblk0rpmb
 
+    # Ensure Lights HAL (system) can control hardware LPG blink on green & red LEDs
+    chown system system /sys/class/leds/green/blink
+    chown system system /sys/class/leds/green/brightness
+    chown system system /sys/class/leds/green/pause_lo
+    chown system system /sys/class/leds/green/pause_hi
+    chown system system /sys/class/leds/green/ramp_step_ms
+    chown system system /sys/class/leds/green/duty_pcts
+    chown system system /sys/class/leds/green/trigger
+    chown system system /sys/class/leds/red/blink
+    chown system system /sys/class/leds/red/brightness
+    chown system system /sys/class/leds/red/trigger
+
 on property:sys.boot_completed=1
     start vendor.x00i-post-boot
     stop vendor.diag_mdlog
