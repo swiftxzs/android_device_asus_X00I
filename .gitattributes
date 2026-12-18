@@ -1,0 +1,10 @@
+# Keep makefiles, shell scripts and XML parsable on Linux build hosts.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gz binary
+*.jar binary
+*.so binary

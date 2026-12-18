@@ -1,0 +1,13 @@
+[
+  {
+    "remote": "github",
+    "repository": "Mi-Thorium/android_device_xiaomi_mithorium-common",
+    "target_path": "device/xiaomi/mithorium-common"
+  },
+  {
+    "remote": "github",
+    "repository": "swiftxzs/kernel_msm-4.19",
+    "target_path": "kernel/xiaomi/msm8937",
+    "branch": "mithorium/a13/master"
+  }
+]
