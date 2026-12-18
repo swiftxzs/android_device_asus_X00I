@@ -1,4 +1,5 @@
 TARGET_KERNEL_VERSION := 4.19
+TARGET_HAS_NO_CONSUMERIR := true
 
 # Copyright (C) 2021-2026 The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0

@@ -19,6 +19,7 @@ BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := squashfs
 TARGET_USES_PREBUILT_VENDOR_SEPOLICY := false
 
 # Inherit from Mi-Thorium common
+TARGET_HAS_NO_CONSUMERIR := true
 -include device/xiaomi/mithorium-common/BoardConfigCommon.mk
 
 # Kernel cmdline (SELinux Enforcing, no earlycon hang, PSI enabled)
