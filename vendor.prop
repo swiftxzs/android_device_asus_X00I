@@ -7,6 +7,28 @@ ro.lmk.thrashing_limit=100
 ro.lmk.thrashing_limit_decay=25
 ro.lmk.swap_free_low_percentage=20
 
-# Audio & Graphics
+# ZRAM & 3 GB RAM Dalvik heap tuning
+ro.config.zram=true
+persist.sys.zram_enabled=1
+dalvik.vm.heapstartsize=8m
+dalvik.vm.heapgrowthlimit=192m
+dalvik.vm.heapsize=384m
+dalvik.vm.heaptargetutilization=0.75
+dalvik.vm.heapminfree=2m
+dalvik.vm.heapmaxfree=8m
+
+# Network (BBR default in 4.19 kernel)
+net.tcp.default_init_rwnd=60
+
+# VoLTE / VoWiFi availability overrides for Vanilla GSIs
+persist.dbg.ims_volte_enable=1
+persist.dbg.volte_avail_ovr=1
+persist.dbg.vt_avail_ovr=1
+persist.dbg.wfc_avail_ovr=1
+
+# Graphics
 ro.hardware.egl=adreno
 ro.hardware.vulkan=adreno
+
+# Reduce background vendor logging noise
+persist.vendor.sys.cnss.diag_logging=false

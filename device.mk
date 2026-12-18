@@ -18,6 +18,10 @@ PRODUCT_AAPT_PREF_CONFIG := xhdpi
 TARGET_SCREEN_HEIGHT := 1280
 TARGET_SCREEN_WIDTH := 720
 
+# Runtime Vendor RRO Overlay (applies on GSIs)
+PRODUCT_PACKAGES += \
+    X00IFrameworksResOverlay
+
 # Overlay
 DEVICE_PACKAGE_OVERLAYS += \
     $(LOCAL_PATH)/overlay \
@@ -41,7 +45,8 @@ PRODUCT_COPY_FILES += \
 
 # Rootdir
 PRODUCT_PACKAGES += \
-    vendor.gx_fpd.rc
+    vendor.gx_fpd.rc \
+    init.x00i.rc
 
 # Soong
 # Use the explicit path instead of $(LOCAL_PATH): product makefiles are not

@@ -1,0 +1,6 @@
+runtime_resource_overlay {
+    name: "X00IFrameworksResOverlay",
+    theme: "X00IFrameworksResOverlay",
+    sdk_version: "current",
+    vendor: true,
+}
