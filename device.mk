@@ -72,3 +72,7 @@ PRODUCT_PACKAGES += \
 # Soong namespace
 PRODUCT_SOONG_NAMESPACES += \
     device/asus/X00I
+
+# Compile lineage-sdk overlay statically so Battery/Notification light capabilities load reliably
+PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += \
+    device/asus/X00I/overlay-lineage
