@@ -12,12 +12,12 @@ echo 15 > /proc/sys/vm/stat_interval
 # Expand ZRAM to 2 GB LZ4 if currently smaller
 zram_sz=$(cat /sys/block/zram0/disksize 2>/dev/null || echo 0)
 if [ "$zram_sz" -lt 2147483648 ]; then
-    swapoff /dev/block/zram0 2>/dev/null
+    /vendor/bin/toybox_vendor swapoff /dev/block/zram0 2>/dev/null
     echo 1 > /sys/block/zram0/reset
     echo lz4 > /sys/block/zram0/comp_algorithm
     echo 2147483648 > /sys/block/zram0/disksize
-    mkswap /dev/block/zram0
-    swapon /dev/block/zram0 -p 32758
+    /vendor/bin/toybox_vendor mkswap /dev/block/zram0
+    /vendor/bin/toybox_vendor swapon /dev/block/zram0 -p 32758
 fi
 
 # eMMC HS400 I/O tuning (128 KB readahead, zero iostats/entropy lock overhead)
