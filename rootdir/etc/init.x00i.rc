@@ -11,15 +11,7 @@ on early-fs
     chown system system /dev/block/mmcblk0rpmb
     chmod 0660 /dev/block/mmcblk0rpmb
 
-on boot
-    chown system system /dev/goodix_fp
-    chmod 0660 /dev/goodix_fp
-    chown system system /dev/focaltech_fp
-    chmod 0660 /dev/focaltech_fp
-    chown system system /dev/block/mmcblk0rpmb
-    chmod 0660 /dev/block/mmcblk0rpmb
-
-    # Ensure Lights HAL (system) can control hardware LPG blink on green & red LEDs
+on early-boot
     chown system system /sys/class/leds/green/blink
     chown system system /sys/class/leds/green/brightness
     chown system system /sys/class/leds/green/pause_lo
@@ -30,6 +22,14 @@ on boot
     chown system system /sys/class/leds/red/blink
     chown system system /sys/class/leds/red/brightness
     chown system system /sys/class/leds/red/trigger
+
+on boot
+    chown system system /dev/goodix_fp
+    chmod 0660 /dev/goodix_fp
+    chown system system /dev/focaltech_fp
+    chmod 0660 /dev/focaltech_fp
+    chown system system /dev/block/mmcblk0rpmb
+    chmod 0660 /dev/block/mmcblk0rpmb
 
 on property:sys.boot_completed=1
     start vendor.x00i-post-boot
