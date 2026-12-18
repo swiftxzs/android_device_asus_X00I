@@ -1,9 +1,26 @@
-on property:sys.boot_completed=1
-    # ZRAM tuning: disable pointless 8-page readahead on RAM swap
-    write /proc/sys/vm/page-cluster 0
-    write /proc/sys/vm/swappiness 100
+# ASUS ZenFone 4 Max (X00I) device init & daily-driver performance tuning
 
-    # Stop noisy unused QTI diagnostic/telemetry daemons if present
+service vendor.x00i-post-boot /vendor/bin/init.x00i.sh
+    class late_start
+    user root
+    group root system
+    disabled
+    oneshot
+
+on early-fs
+    chown system system /dev/block/mmcblk0rpmb
+    chmod 0660 /dev/block/mmcblk0rpmb
+
+on boot
+    chown system system /dev/goodix_fp
+    chmod 0660 /dev/goodix_fp
+    chown system system /dev/focaltech_fp
+    chmod 0660 /dev/focaltech_fp
+    chown system system /dev/block/mmcblk0rpmb
+    chmod 0660 /dev/block/mmcblk0rpmb
+
+on property:sys.boot_completed=1
+    start vendor.x00i-post-boot
     stop vendor.diag_mdlog
     stop diag_mdlog
     stop qti_logkit

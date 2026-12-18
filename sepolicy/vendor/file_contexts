@@ -1,0 +1,5 @@
+/vendor/bin/gx_fpd              u:object_r:gx_fpd_exec:s0
+/vendor/bin/init\.x00i\.sh      u:object_r:qti_init_shell_exec:s0
+/dev/goodix_fp                  u:object_r:gx_fpd_device:s0
+/dev/focaltech_fp               u:object_r:gx_fpd_device:s0
+/data/fpsensor(/.*)?            u:object_r:gx_fpd_data_file:s0
