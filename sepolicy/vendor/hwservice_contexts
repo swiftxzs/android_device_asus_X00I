@@ -1,0 +1,2 @@
+vendor.goodix.hardware.fingerprint.hwbinder::IGoodixBiometricsFingerprint    u:object_r:gx_fpd_hwservice:s0
+vendor.goodix.hardware.fingerprint::IGoodixBiometricsFingerprint             u:object_r:gx_fpd_hwservice:s0

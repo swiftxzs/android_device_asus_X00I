@@ -1,10 +1,14 @@
 type gx_fpd, domain;
 type gx_fpd_exec, exec_type, vendor_file_type, file_type;
 
+typeattribute gx_fpd data_between_core_and_vendor_violators;
+
 init_daemon_domain(gx_fpd)
 vndbinder_use(gx_fpd)
 hwbinder_use(gx_fpd)
+get_prop(gx_fpd, hwservicemanager_prop)
 add_service(gx_fpd, gx_fpd_service)
+add_hwservice(gx_fpd, gx_fpd_hwservice)
 set_prop(gx_fpd, goodix_fp_prop)
 
 binder_call(gx_fpd, hal_fingerprint_default)
@@ -17,6 +21,11 @@ allow gx_fpd tee_device:chr_file rw_file_perms;
 allow gx_fpd ion_device:chr_file r_file_perms;
 allow gx_fpd gx_fpd_data_file:dir create_dir_perms;
 allow gx_fpd gx_fpd_data_file:file create_file_perms;
+allow gx_fpd fingerprint_vendor_data_file:dir create_dir_perms;
+allow gx_fpd fingerprint_vendor_data_file:file create_file_perms;
+allow gx_fpd fingerprintd_data_file:dir create_dir_perms;
+allow gx_fpd fingerprintd_data_file:file create_file_perms;
+allow gx_fpd system_data_file:dir search;
 allow gx_fpd uhid_device:chr_file rw_file_perms;
 allow gx_fpd input_device:dir r_dir_perms;
 allow gx_fpd input_device:chr_file rw_file_perms;
