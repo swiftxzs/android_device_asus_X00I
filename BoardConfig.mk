@@ -1,5 +1,5 @@
 # Board configuration for ASUS ZenFone 4 Max / 4 Max Pro (X00I / X00ID / ZC554KL)
-# Mi-Thorium (mithorium-common) + Linux 4.19.325 Clang ThinLTO + PSI + SELinux Enforcing
+# Mi-Thorium (mithorium-common) + Linux 4.19.325-cip138-st22 Clang ThinLTO + PSI + FBE v2 + SELinux Enforcing
 
 DEVICE_PATH := device/asus/X00I
 
