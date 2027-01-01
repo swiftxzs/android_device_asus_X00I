@@ -7,6 +7,16 @@ service vendor.x00i-post-boot /vendor/bin/init.x00i.sh
     disabled
     oneshot
 
+service vendor.x00i-zram /vendor/bin/init.x00i.sh zram
+    class main
+    user root
+    group root system
+    disabled
+    oneshot
+
+on post-fs-data
+    start vendor.x00i-zram
+
 on early-fs
     chown system system /dev/block/mmcblk0rpmb
     chmod 0660 /dev/block/mmcblk0rpmb
@@ -28,6 +38,8 @@ on boot
     chmod 0660 /dev/goodix_fp
     chown system system /dev/focaltech_fp
     chmod 0660 /dev/focaltech_fp
+    chown system system /dev/focal_fp
+    chmod 0660 /dev/focal_fp
     chown system system /dev/block/mmcblk0rpmb
     chmod 0660 /dev/block/mmcblk0rpmb
 

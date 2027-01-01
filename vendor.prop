@@ -19,3 +19,7 @@ ro.hardware.vulkan=adreno
 
 # Reduce background vendor logging noise
 persist.vendor.sys.cnss.diag_logging=false
+
+# Smooth 60 fps SurfaceFlinger & FUSE passthrough for Scoped Storage
+debug.sf.latch_unsignaled=1
+persist.sys.fuse.passthrough.enable=true

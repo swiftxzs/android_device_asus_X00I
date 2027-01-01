@@ -1,7 +1,19 @@
 #!/vendor/bin/sh
-# ASUS ZenFone 4 Max (X00I) daily-driver post-boot tuning
+# ASUS ZenFone 4 Max (X00I) early ZRAM + daily-driver post-boot tuning
 
-# VM & ZRAM tuning for 3 GB RAM + Linux 4.19 LZ4 ZRAM
+if [ "$1" = "zram" ]; then
+    # Early-boot 2 GB ZSTD ZRAM setup (runs on post-fs-data before swap is active)
+    zram_sz=$(cat /sys/block/zram0/disksize 2>/dev/null || echo 0)
+    if [ "$zram_sz" -eq 0 ]; then
+        echo zstd > /sys/block/zram0/comp_algorithm
+        echo 2147483648 > /sys/block/zram0/disksize
+        /vendor/bin/toybox_vendor mkswap /dev/block/zram0
+        /vendor/bin/toybox_vendor swapon /dev/block/zram0 -p 32758
+    fi
+    exit 0
+fi
+
+# VM tuning for 3/4 GB RAM + ZSTD ZRAM
 echo 0 > /proc/sys/vm/page-cluster
 echo 100 > /proc/sys/vm/swappiness
 echo 60 > /proc/sys/vm/vfs_cache_pressure
@@ -9,12 +21,12 @@ echo 5 > /proc/sys/vm/dirty_background_ratio
 echo 15 > /proc/sys/vm/dirty_ratio
 echo 15 > /proc/sys/vm/stat_interval
 
-# Expand ZRAM to 2 GB LZ4 if currently smaller
+# Fallback: if early zram didn't run or is smaller/not zstd, configure safely
 zram_sz=$(cat /sys/block/zram0/disksize 2>/dev/null || echo 0)
 if [ "$zram_sz" -lt 2147483648 ]; then
     /vendor/bin/toybox_vendor swapoff /dev/block/zram0 2>/dev/null
     echo 1 > /sys/block/zram0/reset
-    echo lz4 > /sys/block/zram0/comp_algorithm
+    echo zstd > /sys/block/zram0/comp_algorithm
     echo 2147483648 > /sys/block/zram0/disksize
     /vendor/bin/toybox_vendor mkswap /dev/block/zram0
     /vendor/bin/toybox_vendor swapon /dev/block/zram0 -p 32758

@@ -3,6 +3,7 @@
 /dev/block/bootdevice/by-name/recovery            /recovery            emmc     defaults                                                                 defaults
 /dev/block/bootdevice/by-name/system              /                    ext4     ro,barrier=1,discard                                                     wait,recoveryonly
 /dev/block/bootdevice/by-name/cache               /vendor              squashfs ro,barrier=1,discard                                                     wait,recoveryonly
+/dev/block/bootdevice/by-name/userdata            /data                f2fs     noatime,nosuid,nodev,discard,resgid=1065,inlinecrypt,fsync_mode=nobarrier      latemount,wait,check,formattable,quota,fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,reservedsize=128M
 /dev/block/bootdevice/by-name/userdata            /data                ext4     noatime,nosuid,nodev,barrier=1,noauto_da_alloc,discard,resgid=1065,inlinecrypt latemount,wait,check,formattable,quota,fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,reservedsize=128M
 /devices/platform/soc/7864900.sdhci/mmc_host*     /storage/sdcard1     vfat     nosuid,nodev                                                             wait,voldmanaged=sdcard1:auto,noemulatedsd,encryptable=userdata
 /dev/block/bootdevice/by-name/config              /frp                 emmc     defaults                                                                 defaults
