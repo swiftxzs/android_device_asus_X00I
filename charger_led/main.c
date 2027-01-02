@@ -197,21 +197,13 @@ static void reset_all_leds(void) {
 }
 
 static bool channel_supports_hw_blink(enum led_types led_id) {
-    switch (led_id) {
-        case WHITE:
-        case RED:
-        case GREEN:
-        case BLUE:
-            return led_has_hw_blink[led_id];
-        case CYAN:
-            return led_has_hw_blink[BLUE] && led_has_hw_blink[GREEN];
-        case PINK:
-            return led_has_hw_blink[BLUE] && led_has_hw_blink[RED];
-        case YELLOW:
-            return led_has_hw_blink[RED] && led_has_hw_blink[GREEN];
-        default:
-            return false;
-    }
+    /*
+     * On X00I (PMI8950 MPP2 green via leds-qpnp.c), /sys/class/leds/green/blink
+     * exists and is writable but is a silent no-op without qcom,use-blink in DTB.
+     * Use reliable software brightness toggling for blink across all channels.
+     */
+    (void)led_id;
+    return false;
 }
 
 static bool set_channel_state(enum led_types led_id, enum led_states state) {
