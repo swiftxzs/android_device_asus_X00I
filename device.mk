@@ -61,10 +61,12 @@ DEVICE_PACKAGE_OVERLAYS += \
     device/asus/X00I/overlay \
     device/asus/X00I/overlay-lineage
 
-# Fingerprint shim & Rootdir
+# Fingerprint shim, Offline Charger LED & Rootdir
 PRODUCT_PACKAGES += \
     gxfp_shim \
     vendor.gx_fpd.rc \
+    charger_led_x00i \
+    charger_led_recovery_x00i \
     init.x00i.rc \
     init.x00i.sh \
     fstab.qcom

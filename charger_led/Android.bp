@@ -1,0 +1,33 @@
+//
+// Copyright (C) 2021-2027 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_defaults {
+    name: "charger_led_x00i_defaults",
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wunused",
+    ],
+    srcs: ["main.c"],
+}
+
+cc_binary {
+    name: "charger_led_x00i",
+    stem: "charger_led",
+    overrides: ["charger_led"],
+    defaults: ["charger_led_x00i_defaults"],
+    vendor: true,
+    init_rc: ["charger_led.rc"],
+}
+
+cc_binary {
+    name: "charger_led_recovery_x00i",
+    stem: "charger_led",
+    overrides: ["charger_led_recovery"],
+    defaults: ["charger_led_x00i_defaults"],
+    recovery: true,
+    init_rc: ["charger_led.recovery.rc"],
+}
